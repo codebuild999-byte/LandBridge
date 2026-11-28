@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LandBridge – Le pack complet d'apprentissage de l'anglais</title>
+<meta name="description" content="Apprenez l'anglais, étape par étape : ebooks, audios et vidéos organisés par niveaux, chapitres et thèmes.">
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+<style>
+:root{--blue:#2563EB;--navy:#0B2A6F;--gold:#FBBF24;--bg:#060D24;--soft:rgba(255,255,255,.07);--line:rgba(255,255,255,.14);--mute:#b4c0dc}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:#fff;font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.w{max-width:1040px;margin:0 auto;padding:0 20px}
+header{position:sticky;top:0;z-index:10;background:rgba(6,13,36,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+header .w{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:60px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;text-decoration:none}
+.brand svg{width:44px;height:26px}
+nav{display:flex;gap:18px;font-size:.95rem}
+nav a{text-decoration:none;color:var(--mute)}
+nav a:hover{color:#fff}
+.btn{display:inline-block;padding:13px 22px;border-radius:10px;font-weight:700;text-decoration:none;border:2px solid transparent;text-align:center}
+.btn.gold{background:var(--gold);color:#1a1300}
+.btn.gold:hover{background:#fcd34d}
+.btn.line{border-color:var(--line);color:#fff}
+.btn.line:hover{background:var(--soft)}
+.hero{background:linear-gradient(160deg,var(--blue) 0%,var(--navy) 55%,var(--bg) 100%);padding:48px 0 64px;text-align:center}
+.hero svg{width:min(340px,80%);height:auto;display:block;margin:0 auto}
+.hero h1{font-size:clamp(2rem,6vw,3.2rem);line-height:1.1;margin:8px 0 6px;letter-spacing:-.02em}
+.hero .slogan{color:var(--gold);font-weight:700;font-size:1.2rem;margin:0 0 18px}
+.hero p.lead{max-width:640px;margin:0 auto 26px;color:#e3eaff}
+.cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+section{padding:60px 0}
+section.alt{background:rgba(255,255,255,.03)}
+h2{font-size:clamp(1.5rem,4vw,2.1rem);line-height:1.2;margin:0 0 10px;letter-spacing:-.01em}
+.intro{color:var(--mute);max-width:680px;margin:0 0 30px}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.card{background:var(--soft);border:1px solid var(--line);border-radius:14px;padding:22px}
+.card h3{margin:10px 0 8px;font-size:1.2rem}
+.card p,.card li{color:#d6def2;font-size:.97rem}
+.card ul{padding-left:18px;margin:8px 0 0}
+.ico{width:44px;height:44px;border-radius:10px;background:var(--gold);color:#1a1300;display:flex;align-items:center;justify-content:center}
+.ico svg{width:26px;height:26px}
+.steps{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));margin-top:6px}
+.step{border-left:4px solid var(--gold);padding:6px 0 6px 14px}
+.step b{display:block}
+.step span{color:var(--mute);font-size:.95rem}
+.list{list-style:none;padding:0;margin:0;display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+.list li{display:flex;gap:12px;align-items:flex-start}
+.list svg{flex:none;width:22px;height:22px;color:var(--gold);margin-top:3px}
+.note{color:var(--mute);font-size:.9rem;margin-top:22px}
+.prev{display:grid;gap:28px;grid-template-columns:1fr 1fr;align-items:center}
+.mock{background:#f5f7fa;color:#18212c;border-radius:14px;padding:14px 16px;font-size:.95rem;text-decoration:none;display:block;box-shadow:0 20px 50px rgba(0,0,0,.45);border:1px solid var(--line)}
+.mock .r{display:flex;align-items:center;gap:8px;padding:6px 0;font-weight:600}
+.mock .r svg{width:18px;height:18px;color:#0d6b6b;flex:none}
+.mock .k{margin-left:18px;padding-left:12px;border-left:1px solid #dce2ea}
+.mock .f{display:flex;align-items:center;gap:10px;padding:5px 0;font-weight:400;font-size:.88rem;color:#5b6878}
+.mock .f i{width:30px;height:30px;border-radius:5px;color:#fff;font:700 .6rem/30px system-ui;text-align:center;font-style:normal}
+.mock .f .a{background:#1f6fc9}.mock .f .v{background:#7a45c7}.mock .f .p{background:#b4412a}
+.cont{text-align:center;background:linear-gradient(160deg,var(--navy),var(--bg));border-radius:18px;padding:44px 20px}
+.cont p{max-width:560px;margin:0 auto 22px;color:#d6def2}
+footer{border-top:1px solid var(--line);padding:26px 0;color:var(--mute);font-size:.9rem;text-align:center}
+@media(max-width:760px){nav{display:none}.prev{grid-template-columns:1fr}}
+
+/* Logo animation */
+.dr{stroke-dasharray:1;stroke-dashoffset:1;animation:draw .9s ease forwards}
+.arc{animation-delay:.1s}.sus{animation-delay:1s;animation-duration:.5s}.deck{animation-delay:1.5s;animation-duration:.6s}
+.sun{opacity:0;transform-box:fill-box;transform-origin:center;animation:pop .6s 2.1s ease forwards}
+.fade{opacity:0;animation:fadein .7s ease forwards}
+.t1{animation-delay:2.5s}.t2{animation-delay:2.8s}
+@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes pop{from{opacity:0;transform:scale(.4)}to{opacity:1;transform:scale(1)}}
+@keyframes fadein{to{opacity:1}}
+@media(prefers-reduced-motion:reduce){.dr,.sun,.fade{animation:none;stroke-dashoffset:0;opacity:1}}
+</style>
+</head>
+<body>
+<header>
+  <div class="w">
+    <a class="brand" href="#top" aria-label="LandBridge, accueil">
+      <svg viewBox="150 320 724 420" aria-hidden="true"><circle cx="512" cy="380" r="46" fill="#fbbf24"/><path d="M232 690A280 240 0 0 1 792 690" fill="none" stroke="#fff" stroke-width="40"/><g stroke="#fff" stroke-width="16"><line x1="332" y1="506" x2="332" y2="690"/><line x1="422" y1="463" x2="422" y2="690"/><line x1="512" y1="450" x2="512" y2="690"/><line x1="602" y1="463" x2="602" y2="690"/><line x1="692" y1="506" x2="692" y2="690"/></g><path d="M190 690H834" fill="none" stroke="#fff" stroke-width="44" stroke-linecap="round"/></svg>
+      LandBridge
+    </a>
+    <nav aria-label="Navigation">
+      <a href="#contenu">Contenu</a><a href="#parcours">Parcours</a><a href="#pour-qui">Pour qui</a><a href="#apercu">Aperçu</a><a href="#contact">Contact</a>
+    </nav>
+    <a class="btn gold" href="#contact" style="padding:9px 16px">Nous contacter</a>
+  </div>
+</header>
+
+<main id="top">
+<div class="hero">
+  <div class="w">
+    <svg viewBox="150 320 724 560" role="img" aria-label="Logo LandBridge : un pont en arc surmonté d'un soleil doré">
+      <path class="dr arc" pathLength="1" d="M232 690A280 240 0 0 1 792 690" fill="none" stroke="#fff" stroke-width="40"/>
+      <g stroke="#fff" stroke-width="16">
+        <line class="dr sus" pathLength="1" x1="332" y1="506" x2="332" y2="690"/>
+        <line class="dr sus" pathLength="1" x1="422" y1="463" x2="422" y2="690"/>
+        <line class="dr sus" pathLength="1" x1="512" y1="450" x2="512" y2="690"/>
+        <line class="dr sus" pathLength="1" x1="602" y1="463" x2="602" y2="690"/>
+        <line class="dr sus" pathLength="1" x1="692" y1="506" x2="692" y2="690"/>
+      </g>
+      <path class="dr deck" pathLength="1" d="M190 690H834" fill="none" stroke="#fff" stroke-width="44" stroke-linecap="round"/>
+      <circle class="sun" cx="512" cy="380" r="46" fill="#fbbf24"/>
+      <text class="fade t1" x="512" y="790" text-anchor="middle" fill="#fff" font-family="system-ui,Arial,sans-serif" font-size="72" font-weight="700">LandBridge</text>
+      <text class="fade t2" x="512" y="850" text-anchor="middle" fill="#FBBF24" font-family="system-ui,Arial,sans-serif" font-size="38" font-weight="600">Apprenez l'anglais, étape par étape</text>
+    </svg>
+    <h1>Le pack complet d'apprentissage de l'anglais</h1>
+    <p class="lead">Apprenez l'anglais progressivement, du niveau débutant au niveau avancé, avec des ebooks, des audios et des vidéos. À votre rythme.</p>
+    <div class="cta">
+      <a class="btn gold" href="apercu/index.html">Voir le contenu du pack</a>
+      <a class="btn line" href="#contact">Nous contacter</a>
+    </div>
+  </div>
+</div>
+
+<section id="contenu">
+  <div class="w">
+    <h2>Trois formats qui se complètent</h2>
+    <p class="intro">Lire, écouter, regarder : vous pouvez aborder une même notion de plusieurs façons.</p>
+    <div class="grid">
+      <article class="card">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 21V5M9 7h6"/></svg></div>
+        <h3>Supports écrits</h3>
+        <p>Des livres numériques (PDF) pour découvrir, comprendre et approfondir la langue anglaise.</p>
+        <ul><li>Grammaire et conjugaison</li><li>Vocabulaire et expressions courantes</li><li>Orthographe et construction des phrases</li><li>Situations de la vie quotidienne et professionnelle</li><li>Exercices d'application avec corrigés</li></ul>
+      </article>
+      <article class="card">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="3" y="14" width="4" height="7" rx="1.5"/><rect x="17" y="14" width="4" height="7" rx="1.5"/></svg></div>
+        <h3>Ressources audio</h3>
+        <p>Des contenus organisés par chapitres et thèmes, pour vous familiariser avec l'anglais parlé.</p>
+        <ul><li>Compréhension orale</li><li>Reconnaissance des sons et des mots</li><li>Prononciation, rythme et intonation</li><li>Expressions et conversations</li></ul>
+      </article>
+      <article class="card">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M10 9.5v5l4.5-2.5z"/></svg></div>
+        <h3>Ressources vidéo</h3>
+        <p>Des contenus pédagogiques en chapitres et unités d'apprentissage, avec des exemples et des explications pratiques.</p>
+        <ul><li>Grammaire et conjugaison</li><li>Vocabulaire et expressions</li><li>Construction des phrases</li><li>Situations de communication</li></ul>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="alt" id="parcours">
+  <div class="w">
+    <h2>Un parcours organisé</h2>
+    <p class="intro">Les ressources sont classées par niveaux, chapitres et thèmes. Vous avancez des bases vers des notions plus avancées, selon vos disponibilités.</p>
+    <div class="steps">
+      <div class="step"><b>Débutant</b><span>Les bases de la langue</span></div>
+      <div class="step"><b>Intermédiaire</b><span>Consolider et élargir</span></div>
+      <div class="step"><b>Avancé</b><span>Des notions plus approfondies</span></div>
+    </div>
+    <p class="note">La progression dépend de la régularité et de l'investissement de chacun.</p>
+  </div>
+</section>
+
+<section id="avantages">
+  <div class="w">
+    <h2 style="margin-bottom:24px">Ce que le pack peut vous apporter</h2>
+    <ul class="list">
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12l5 5L20 6"/></svg>Un parcours structuré, du niveau débutant au niveau avancé</li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12l5 5L20 6"/></svg>Trois formats complémentaires pour aborder une même notion</li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12l5 5L20 6"/></svg>Travailler l'écoute et la prononciation, pas seulement la lecture</li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12l5 5L20 6"/></svg>Pratiquer avec des exercices et vérifier avec les corrigés</li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12l5 5L20 6"/></svg>Apprendre à votre rythme, selon vos disponibilités</li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12l5 5L20 6"/></svg>Réviser facilement grâce à l'organisation par niveaux, chapitres et thèmes</li>
+    </ul>
+  </div>
+</section>
+
+<section class="alt" id="pour-qui">
+  <div class="w">
+    <h2>Pour qui ?</h2>
+    <div class="grid" style="margin-top:22px">
+      <div class="card"><h3>Élèves</h3><p>De la 6ème à la terminale, pour accompagner le travail en anglais.</p></div>
+      <div class="card"><h3>Parents</h3><p>Pour soutenir l'apprentissage de leur enfant.</p></div>
+      <div class="card"><h3>Toute personne</h3><p>Qui veut apprendre ou améliorer son anglais à son rythme.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="apercu">
+  <div class="w prev">
+    <div>
+      <h2>Voyez ce que contient le pack</h2>
+      <p class="intro" style="margin-bottom:22px">Ouvrez les dossiers un à un, comme sur votre ordinateur. Vous voyez les ebooks, les audios et les vidéos, avec leur durée et leur taille.</p>
+      <a class="btn gold" href="apercu/index.html">Ouvrir l'aperçu</a>
+    </div>
+    <a class="mock" href="apercu/index.html" aria-label="Ouvrir l'aperçu du contenu">
+      <div class="r"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 6.5A2.5 2.5 0 0 1 5.5 4h3.9c.6 0 1.2.3 1.6.8L12 6h6.5A2.5 2.5 0 0 1 21 8.5v9a2.5 2.5 0 0 1-2.5 2.5h-13A2.5 2.5 0 0 1 3 17.5z"/></svg>Formation anglais</div>
+      <div class="k">
+        <div class="r"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 6.5A2.5 2.5 0 0 1 5.5 4h3.9c.6 0 1.2.3 1.6.8L12 6h6.5A2.5 2.5 0 0 1 21 8.5v9a2.5 2.5 0 0 1-2.5 2.5h-13A2.5 2.5 0 0 1 3 17.5z"/></svg>01_Ebooks</div>
+        <div class="k"><div class="f"><i class="p">PDF</i>English Grammar in Use</div></div>
+        <div class="r"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 6.5A2.5 2.5 0 0 1 5.5 4h3.9c.6 0 1.2.3 1.6.8L12 6h6.5A2.5 2.5 0 0 1 21 8.5v9a2.5 2.5 0 0 1-2.5 2.5h-13A2.5 2.5 0 0 1 3 17.5z"/></svg>02_Audios</div>
+        <div class="k"><div class="f"><i class="a">MP3</i>Michel Thomas</div></div>
+        <div class="r"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 6.5A2.5 2.5 0 0 1 5.5 4h3.9c.6 0 1.2.3 1.6.8L12 6h6.5A2.5 2.5 0 0 1 21 8.5v9a2.5 2.5 0 0 1-2.5 2.5h-13A2.5 2.5 0 0 1 3 17.5z"/></svg>03_Videos</div>
+        <div class="k"><div class="f"><i class="v">MP4</i>Business English</div></div>
+      </div>
+    </a>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="w">
+    <div class="cont">
+      <h2>Une question sur le pack ?</h2>
+      <p>Écrivez-nous sur WhatsApp. Nous vous répondons et vous expliquons comment obtenir le pack.</p>
+      <a class="btn gold" id="wa" href="https://wa.me/242053757218?text=Bonjour%2C%20je%20souhaite%20en%20savoir%20plus%20sur%20le%20pack%20LandBridge.">Écrire sur WhatsApp</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="w">© LandBridge – Apprenez l'anglais, étape par étape</div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,27 @@
+APERÇU DES EBOOKS : mode d'emploi
+
+Les dossiers décident de ce qui s'affiche. Rien n'est fixe : vous créez, renommez ou supprimez des dossiers.
+
+  ebooks/
+    01_Version française (explications en français)/       <- Version
+      01_Niveau 1 (A1-A2)/                                 <- Niveau
+        01_Modules/                                        <- Section (images directement dedans = galerie)
+          1.png  2.png  3.png
+        02_Vocabulaire/                                    <- Section avec étapes (sous-dossiers)
+          01_Leçon/        1.png  2.png
+          02_Exercices/    1.png
+          03_Corrigé/      1.png
+        04_Dialogues/                                      <- une section avec un autre nom
+          1.png
+
+Règles
+- Le nom du dossier est le nom affiché. Le préfixe "01_" donne l'ordre et n'est pas affiché.
+- Un texte entre parenthèses à la fin devient une petite indication (ex. "(A1-A2)").
+- Section avec des images directement dedans : galerie. Section avec des sous-dossiers d'images : une étape par sous-dossier.
+- Les dossiers sans image sont ignorés : pour laisser une partie de côté, ne mettez simplement pas d'images.
+- Formats : .png, .jpg, .jpeg, .webp. Les images s'affichent dans l'ordre des noms (1, 2, 10 : l'ordre est numérique).
+- Dossiers ou fichiers commençant par . ou _ : ignorés.
+
+Après chaque modification, dans le dossier apercu/ :
+  python3 build_ebooks.py
+Cela écrit ebooks/config.js. Envoyez ensuite config.js et les images sur votre site.
